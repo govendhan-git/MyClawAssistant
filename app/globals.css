@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a1324;
+  --foreground: #e4ecf8;
+  --panel: rgba(14, 25, 43, 0.7);
+  --panel-strong: rgba(14, 25, 43, 0.88);
+  --line: rgba(140, 161, 196, 0.26);
+  --text-soft: #9cadc8;
+  --accent-primary: #7da2d6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at 14% 14%, rgba(120, 152, 202, 0.16), transparent 24%),
+    radial-gradient(circle at 84% 8%, rgba(102, 129, 172, 0.14), transparent 28%),
+    linear-gradient(154deg, #08101e 0%, #0b1628 42%, #0e1c30 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space-grotesk), "Avenir Next", sans-serif;
+  min-height: 100vh;
+}
+
+.card-shell {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 70px rgba(2, 6, 17, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(130deg, rgba(139, 173, 224, 0.08), transparent 42%, rgba(133, 147, 178, 0.08));
+}
+
+.grid-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(137, 177, 238, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(137, 177, 238, 0.12) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+}
+
+.agent-headline {
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 24px rgba(112, 145, 196, 0.22);
+}
+
+.agent-chip {
+  border: 1px solid rgba(143, 164, 198, 0.35);
+  background: rgba(17, 31, 51, 0.76);
+  color: #dbe6f7;
+}
+
+.agent-button {
+  background: linear-gradient(110deg, #5f7fae, #7595c3);
+  color: #f4f8ff;
+  box-shadow: 0 10px 30px rgba(70, 95, 132, 0.35);
+}
+
+.agent-button:hover {
+  filter: brightness(1.04);
+}
+
+.pulse-dot {
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.95); opacity: 0.65; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.65; }
+}
+
+.reveal-up {
+  animation: revealUp 400ms ease-out;
+}
+
+@keyframes revealUp {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
